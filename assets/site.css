@@ -233,3 +233,22 @@ button:disabled{opacity:.55;cursor:default}
  .trace-controls,.quiz-progress,.screenshot-viewer{display:none!important}
  .trace-steps li{break-inside:avoid}
 }
+
+.trace-prompt{color:var(--muted);border-left:3px solid #55945e;padding-left:.7rem}
+.site-page-features article section[id^="evidence-"]{border-top:3px solid #72a47a}
+.site-page-documentation table td:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap}
+@media screen{
+ #checklist table{min-width:62rem}
+}
+@media print{
+ #checklist table{table-layout:fixed;font-size:8pt;line-height:1.35}
+ #checklist th,#checklist td{padding:.32rem .28rem;overflow-wrap:anywhere}
+ #checklist th:nth-child(1){width:14%}
+ #checklist th:nth-child(2){width:6%}
+ #checklist th:nth-child(3){width:12%}
+ #checklist th:nth-child(4){width:21%}
+ #checklist th:nth-child(5){width:22%}
+ #checklist th:nth-child(6){width:9%}
+ #checklist th:nth-child(7){width:16%}
+ #checklist th:nth-child(2),#checklist td:nth-child(2),#checklist th:nth-child(6),#checklist td:nth-child(6){white-space:nowrap}
+}
