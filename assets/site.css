@@ -252,3 +252,6 @@ button:disabled{opacity:.55;cursor:default}
  #checklist th:nth-child(7){width:16%}
  #checklist th:nth-child(2),#checklist td:nth-child(2),#checklist th:nth-child(6),#checklist td:nth-child(6){white-space:nowrap}
 }
+
+.workflow-svg{width:100%;height:auto;display:block;margin:.5rem 0}
+.workflow-transcript{font-size:.9rem;color:var(--muted)}

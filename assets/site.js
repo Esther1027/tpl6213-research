@@ -120,20 +120,22 @@ if (quiz) {
     quiz.addEventListener("reset", () => setTimeout(updateProgress, 0));
 }
 
-const screenshotLinks = document.querySelectorAll(".gallery figure a");
-if (screenshotLinks.length && document.body.classList.contains("site-page-system-overview")) {
+const screenshotLinks = document.querySelectorAll("figure[data-report-figure] > a");
+if (screenshotLinks.length && !document.body.classList.contains("site-page-print")) {
     const viewer = document.createElement("dialog");
     viewer.className = "screenshot-viewer";
     viewer.setAttribute("aria-labelledby", "screenshot-title");
-    viewer.innerHTML = '<form method="dialog"><button>Close</button></form><figure><img alt=""><figcaption id="screenshot-title"></figcaption></figure>';
+    viewer.innerHTML = '<form method="dialog"><a class="button ink" href="#">Open original image</a> <button>Close</button></form><figure><img alt=""><figcaption id="screenshot-title"></figcaption></figure>';
     document.body.append(viewer);
     const image = viewer.querySelector("img");
     const caption = viewer.querySelector("figcaption");
+    const original = viewer.querySelector("form a");
     for (const link of screenshotLinks) {
         link.addEventListener("click", event => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             image.src = link.href;
+            original.href = link.href;
             image.alt = link.querySelector("img").alt;
             caption.textContent = link.closest("figure").querySelector("figcaption").innerText;
             viewer.showModal();
