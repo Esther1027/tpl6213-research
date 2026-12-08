@@ -1,13 +1,14 @@
 "use strict";
 
 for (const button of document.querySelectorAll(".copy")) {
+    const copyLabel = button.textContent;
     button.hidden = false;
     button.addEventListener("click", async () => {
         const code = button.parentElement.querySelector("code");
         try {
             await navigator.clipboard.writeText(code.textContent);
             button.textContent = "Copied";
-            setTimeout(() => { button.textContent = "Copy code"; }, 1800);
+            setTimeout(() => { button.textContent = copyLabel; }, 1800);
         } catch {
             const range = document.createRange();
             range.selectNodeContents(code);

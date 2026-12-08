@@ -255,3 +255,22 @@ button:disabled{opacity:.55;cursor:default}
 
 .workflow-svg{width:100%;height:auto;display:block;margin:.5rem 0}
 .workflow-transcript{font-size:.9rem;color:var(--muted)}
+
+.demo-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem;
+}
+.demo-layout p { margin: .65rem 0 0; color: var(--muted); }
+.demo-account { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; background: var(--canvas); }
+.demo-field { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .55rem; margin-top: .65rem; }
+.demo-field span { font-weight: 700; }
+.demo-field code { overflow-wrap: anywhere; }
+.demo-field .copy { position: static; padding: .25rem .55rem; }
+@media (max-width: 600px) {
+    .demo-layout { grid-template-columns: 1fr; }
+}
+@media print {
+    .demo-layout { break-inside: avoid; }
+}
